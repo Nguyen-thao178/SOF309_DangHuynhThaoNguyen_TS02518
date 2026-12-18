@@ -1,0 +1,48 @@
+name: Pet Spa tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      suite:
+        type: choice
+        description: Select tests
+        default: all
+        options: [all, smoke]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: ${{ fromJSON(inputs.suite == 'smoke' && '["smoke"]' || '["junit","testng","smoke","selenium"]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Run tests
+        env:
+          SUITE: ${{ matrix.suite }}
+        run: |
+          if [ "$SUITE" = smoke ]; then
+            mvn -B test -Ptestng -Dgroups=smoke
+          else
+            mvn -B test -P"$SUITE"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports-${{ matrix.suite }}
+          path: |
+            target/surefire-reports/
+            target/screenshots/
+            target/extent-reports/
+          if-no-files-found: warn
