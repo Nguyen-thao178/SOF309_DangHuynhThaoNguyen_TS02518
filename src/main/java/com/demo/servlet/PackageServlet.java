@@ -44,6 +44,10 @@ public class PackageServlet extends HttpServlet {
 
     @Override
     public void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        if (!isAuthenticated(req)) {
+            resp.sendRedirect(req.getContextPath() + "/login");
+            return;
+        }
         // Seeded Bug #2: Thiếu kiểm tra isAuthenticated(req) trong doPost()
         req.setCharacterEncoding("UTF-8");
         resp.setCharacterEncoding("UTF-8");

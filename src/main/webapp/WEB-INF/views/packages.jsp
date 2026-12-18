@@ -50,7 +50,7 @@
         <form id="package-form" method="post" action="${pageContext.request.contextPath}/packages">
             <input type="hidden" name="action" value="save"/>
             <!-- Seeded Bug #3: đặt name="packageId" trong khi PackageServlet.doPost() đọc req.getParameter("id") -->
-            <input type="hidden" id="package-id" name="packageId" value=""/>
+            <input type="hidden" id="package-id" name="id" value=""/>
             <div class="grid">
                 <div>
                     <label for="code">Mã gói</label>

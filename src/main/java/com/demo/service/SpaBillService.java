@@ -45,7 +45,7 @@ public class SpaBillService {
             switch (code) {
                 case "PAW15":
                     // Seeded Bug #1: Kiểm tra ngưỡng trên subtotal thay vì afterGroup
-                    if (subtotal >= MIN_AFTER_GROUP_FOR_PAW15) {
+                    if (afterGroup >= MIN_AFTER_GROUP_FOR_PAW15) {
                         memberDiscount = Math.min(afterGroup * 0.15, MAX_PAW15_DISCOUNT);
                     }
                     break;
