@@ -11,6 +11,6 @@ public class LoginPage extends BasePage {
         driver.get(url + "/login");
         fill("username", user);
         fill("password", password);
-        field("btn-login").click();
+        submitForm("btn-login");
     }
 }

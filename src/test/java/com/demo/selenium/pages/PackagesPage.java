@@ -13,7 +13,7 @@ public class PackagesPage extends BasePage {
         fill("basePrice", "120000");
         fill("dailySlots", "3");
         fill("petType", "Cat");
-        field("btn-save").click();
+        submitForm("btn-save");
     }
 
     private By row(String code) {
@@ -39,7 +39,7 @@ public class PackagesPage extends BasePage {
 
     public void rename(String name) {
         fill("name", name);
-        field("btn-save").click();
+        submitForm("btn-save");
     }
 
     public String feedback() {
@@ -47,11 +47,11 @@ public class PackagesPage extends BasePage {
     }
 
     public void delete(String id) {
-        field("btn-delete-" + id).click();
+        submitForm("btn-delete-" + id);
     }
 
     public void search(String keyword) {
         fill("search-input", keyword);
-        field("btn-search").click();
+        submitForm("btn-search");
     }
 }

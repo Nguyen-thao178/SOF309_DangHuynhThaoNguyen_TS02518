@@ -23,7 +23,7 @@
 
 ### Giai đoạn 4: Sinh code Selenium POM + Screenshot/ExtentReport
 - **Prompt đã dùng:** “Áp dụng mô hình Page Object Model (POM) (pages/ và tests/).”
-- **Kết quả AI & Hiệu chỉnh của sinh viên:** Tách locator khỏi assertion. NoSuchElementException tại #code dù ảnh đã hiện form dẫn đến quyết định chờ tối đa 5 giây. Khi exec:java trả 503 do ClassNotFoundException JspServlet, gọi AppServer.createAndStart(0) trong JVM test. Chọn một provider JUnit cho UI vì TestNG ghi đè kết quả bằng 0 ca. Lưu ảnh trong @AfterEach trước khi quit.
+- **Kết quả AI & Hiệu chỉnh của sinh viên:** Tách locator khỏi assertion. NoSuchElementException tại #code dù ảnh đã hiện form dẫn đến quyết định chờ tối đa 5 giây. Khi exec:java trả 503 do ClassNotFoundException JspServlet, gọi AppServer.createAndStart(0) trong JVM test. Chọn một provider JUnit cho UI vì TestNG ghi đè kết quả bằng 0 ca. Lưu ảnh trong @AfterEach trước khi quit. Lượt CI 50269211640 gặp StaleElementReferenceException tại TC_SE_07 khi DOM cũ bị thay thế. Sau review, dùng WebDriverWait và stalenessOf cho nút submit trước khi đọc trang mới, giữ nguyên assertion tên Maxi.
 
 ### Giai đoạn 5: Đối soát Bug thực tế & Hoàn thiện CI/CD
 - **Các bug phát hiện được (Fail đúng theo `BUSINESS_RULES.md`):** Theo yêu cầu “Tự động chạy test khi push / pull_request”, Codex sinh [tests.yml](.github/workflows/tests.yml). Matrix tách bốn lượt, workflow_dispatch cho phép chỉ chạy smoke. Review chọn fail-fast=false để chạy đủ và always() để tải báo cáo khi lỗi. Giữ mã thoát Maven để CI phản ánh lỗi thực.

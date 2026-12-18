@@ -13,6 +13,6 @@ public class RegisterPage extends BasePage {
         fill("email", user + "@example.org");
         fill("password", "Test123");
         fill("confirmPassword", confirm);
-        field("btn-register").click();
+        submitForm("btn-register");
     }
 }
